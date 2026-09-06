@@ -125,10 +125,13 @@
   ];
 
   function checkIcon(yes) {
+    // role="img" + aria-label (instead of aria-hidden) so screen-reader users
+    // get a "Yes"/"No" announcement for each cell — the comparison grid's
+    // actual content isn't otherwise conveyed by icon shape/color alone.
     if (yes) {
-      return '<svg class="cmp-icon cmp-yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+      return '<svg class="cmp-icon cmp-yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Yes"><path d="M20 6 9 17l-5-5"/></svg>';
     }
-    return '<svg class="cmp-icon cmp-no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+    return '<svg class="cmp-icon cmp-no" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="No"><path d="M6 6l12 12M18 6 6 18"/></svg>';
   }
 
   function buildCompareTable() {
